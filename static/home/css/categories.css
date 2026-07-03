@@ -1,0 +1,14 @@
+.category-card:hover, .product-card:hover {
+    transform: translateY(-6px);
+    transition: transform 0.25s ease;
+}
+
+.product-card img,
+.category-card img {
+    object-fit: cover;
+    height: 240px;
+}
+
+.breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    content: ">";
+}

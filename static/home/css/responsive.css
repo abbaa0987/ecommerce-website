@@ -1,0 +1,1157 @@
+:root {
+    --resp-small-gap: 1rem;
+    --resp-medium-gap: 1.25rem;
+    --resp-large-gap: 1.5rem;
+    --resp-section-padding: 3.5rem;
+    --resp-section-padding-sm: 2.5rem;
+}
+
+/* === Global responsive helpers === */
+html, body {
+    min-height: 100%;
+    width: 100%;
+}
+
+body {
+    word-wrap: break-word;
+    overflow-x: hidden;
+}
+
+img {
+    height: auto;
+    max-width: 100%;
+}
+
+iframe,
+embed,
+object,
+video {
+    max-width: 100%;
+}
+
+.container {
+    width: min(100%, 1180px);
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+}
+
+@media (max-width: 1200px) {
+    .container {
+        padding-inline: 1.25rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .container {
+        padding-inline: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-inline: 0.85rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding-inline: 0.75rem;
+    }
+}
+
+/* === Breakpoint definitions === */
+@media (max-width: 1199.98px) {
+    /* Laptop adjustments */
+    .hero-section {
+        padding-top: 4.5rem;
+        padding-bottom: 4.5rem;
+    }
+
+    .hero-section .hero-title {
+        font-size: clamp(2.5rem, 3vw, 3.6rem);
+    }
+
+    .hero-feature-card,
+    .category-card,
+    .feature-card,
+    .testimonial-card,
+    .newsletter-section,
+    .offer-banner {
+        border-radius: 1.35rem;
+    }
+
+    .hero-image-card img {
+        min-height: 24rem;
+    }
+
+    .product-card img,
+    .latest-card img {
+        min-height: 16rem;
+    }
+
+    .featured-list,
+    .latest-list,
+    .product-grid,
+    .product-grid-2 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .hero-icon-row,
+    .product-highlights,
+    .feature-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section-header {
+        text-align: left;
+    }
+
+    .hero-cta,
+    .button-group,
+    .footer-bottom {
+        justify-content: space-between;
+    }
+
+    .navbar-collapse {
+        margin-top: 1rem;
+    }
+
+    .nav-link {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .btn-lg {
+        padding: 0.95rem 1.4rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    /* Tablet adjustments */
+    header {
+        padding: 0.8rem 0;
+    }
+
+    .hero-section {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+
+    .hero-section .hero-title {
+        font-size: clamp(2.4rem, 5vw, 3.2rem);
+        line-height: 1.05;
+    }
+
+    .hero-text {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .hero-feature-card,
+    .category-card,
+    .product-card,
+    .feature-card,
+    .testimonial-card,
+    .newsletter-section,
+    .offer-banner,
+    .footer-section {
+        padding: 1.4rem;
+    }
+
+    .hero-icon-row,
+    .product-highlights,
+    .feature-row {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-list,
+    .latest-list,
+    .product-grid,
+    .product-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section-header {
+        text-align: center;
+    }
+
+    .section-header p {
+        margin: 0 auto 0.85rem;
+    }
+
+    .section-header h2 {
+        font-size: clamp(1.9rem, 5vw, 2.5rem);
+    }
+
+    .hero-features {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .hero-cta {
+        display: grid;
+        gap: 0.85rem;
+    }
+
+    .hero-card img,
+    .product-card img,
+    .latest-card img {
+        min-height: 14rem;
+    }
+
+    .offer-banner {
+        min-height: auto;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .testimonial-card::after {
+        display: none;
+    }
+
+    .newsletter-section {
+        padding: 2rem 1.25rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .footer-section .row {
+        gap: 1.25rem;
+    }
+
+    .navbar-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* Mobile-Large adjustments */
+    header {
+        padding: 0.75rem 0;
+    }
+
+    .container {
+        padding-inline: 0.9rem;
+    }
+
+    .hero-section {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .hero-title {
+        font-size: 2.25rem;
+    }
+
+    .hero-text {
+        font-size: 0.98rem;
+    }
+
+    .hero-image-card {
+        border-radius: 1.3rem;
+    }
+
+    .hero-image-card img {
+        min-height: 18rem;
+    }
+
+    .hero-feature-card,
+    .category-card,
+    .product-card,
+    .feature-card,
+    .testimonial-card,
+    .newsletter-section,
+    .offer-banner,
+    .footer-section {
+        border-radius: 1.25rem;
+    }
+
+    .featured-list,
+    .latest-list,
+    .product-grid,
+    .product-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-icon-row,
+    .product-highlights,
+    .feature-row {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        text-align: left;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    .button-group {
+        display: grid;
+        gap: 0.85rem;
+    }
+
+    .hero-cta .btn,
+    .btn-lg {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .input-group {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .input-group .btn,
+    .input-group .form-control {
+        width: 100%;
+    }
+
+    .navbar-actions {
+        gap: 0.65rem;
+    }
+
+    .navbar-nav {
+        gap: 0.65rem;
+    }
+
+    .nav-link {
+        padding: 0.65rem 0.75rem;
+    }
+
+    .footer-bottom {
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    /* Mobile-Small adjustments */
+    .hero-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+        line-height: 1.08;
+    }
+
+    .hero-text {
+        font-size: 0.95rem;
+    }
+
+    .hero-feature-card,
+    .category-card,
+    .product-card,
+    .feature-card,
+    .testimonial-card,
+    .newsletter-section,
+    .offer-banner,
+    .footer-section {
+        padding: 1.2rem;
+    }
+
+    .hero-image-card img,
+    .product-card img,
+    .latest-card img {
+        min-height: 12rem;
+    }
+
+    .hero-features,
+    .hero-icon-row,
+    .product-highlights,
+    .feature-row,
+    .footer-bottom-links {
+        display: grid;
+        gap: 0.9rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.75rem;
+    }
+
+    .hero-cta,
+    .button-group {
+        gap: 0.75rem;
+    }
+
+    .btn-lg {
+        padding: 0.9rem 1.15rem;
+    }
+
+    .btn-round,
+    .btn-light,
+    .btn-primary,
+    .btn-secondary {
+        border-radius: 999px;
+    }
+
+    .newsletter-section {
+        padding: 1.75rem 1rem;
+    }
+
+    .footer-section {
+        padding-bottom: 2rem;
+    }
+
+    .footer-info {
+        gap: 1rem;
+    }
+
+    .product-card .card-body {
+        padding: 1.25rem;
+    }
+
+    .card-title,
+    .section-title,
+    .feature-heading {
+        font-size: 1.05rem;
+    }
+
+    .price-tag,
+    .product-card .price {
+        font-size: 1.1rem;
+    }
+
+    .logo-icon,
+    .icon-circle {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .testimonial-card p {
+        font-size: 0.95rem;
+    }
+}
+
+/* === Desktop and wide screen tweaks === */
+@media (min-width: 1200px) {
+    .hero-section {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+    .hero-section .hero-title {
+        font-size: clamp(3.6rem, 4vw, 4.8rem);
+    }
+
+    .hero-cta {
+        gap: 1rem;
+    }
+
+    .feature-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hero-icon-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .product-highlights {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .featured-list,
+    .latest-list,
+    .product-grid,
+    .product-grid-2 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .navbar-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .nav-link {
+        padding: 0.5rem 0.85rem;
+    }
+
+    .footer-bottom {
+        flex-direction: row;
+    }
+}
+
+/* === Structural responsive support === */
+@media (max-width: 991.98px) {
+    .row,
+    .row.gy-4,
+    .row.g-4,
+    .row.g-3 {
+        gap: 1rem;
+    }
+
+    .col,
+    .col-12,
+    .col-sm-6,
+    .col-md-4,
+    .col-lg-3,
+    .col-lg-6,
+    .col-xl-8 {
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .section-divider {
+        margin-inline: auto;
+    }
+
+    .card-list,
+    .grid-gap {
+        gap: 1rem;
+    }
+
+    .card-list-sm,
+    .card-list-lg {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-section,
+    .categories-section,
+    .featured-products-section,
+    .offer-banner,
+    .latest-products-section,
+    .testimonials-section,
+    .newsletter-section,
+    .footer-section {
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+    }
+
+    .btn,
+    .form-control,
+    .nav-link {
+        width: 100%;
+    }
+
+    .btn-group {
+        width: 100%;
+    }
+
+    .btn-group .btn {
+        width: 100%;
+    }
+}
+
+/* === Text and readability scaling === */
+@media (max-width: 1199.98px) {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        line-height: 1.1;
+    }
+}
+
+@media (max-width: 991.98px) {
+    h1 {
+        font-size: clamp(2.4rem, 5vw, 3rem);
+    }
+    h2 {
+        font-size: clamp(2rem, 4vw, 2.6rem);
+    }
+}
+
+@media (max-width: 767.98px) {
+    h1 {
+        font-size: 2.1rem;
+    }
+    h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    h1 {
+        font-size: 1.9rem;
+    }
+    h2 {
+        font-size: 1.6rem;
+    }
+}
+
+/* === Navigation responsive adjustments === */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        width: 100%;
+    }
+
+    .navbar-nav {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    .navbar-actions {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .navbar-brand {
+        font-size: 1.15rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .navbar-actions,
+    .nav-item {
+        width: 100%;
+    }
+
+    .nav-link {
+        padding: 0.75rem 0.5rem;
+        width: 100%;
+        display: inline-flex;
+    }
+
+    .navbar-brand {
+        font-size: 1.05rem;
+    }
+}
+
+/* === Hero block responsive adjustments === */
+@media (max-width: 991.98px) {
+    .hero-section .row {
+        gap: 1.5rem;
+    }
+
+    .hero-section .col-lg-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .hero-image-card {
+        margin-top: 1.75rem;
+    }
+
+    .hero-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-section {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .hero-feature-card {
+        padding: 1.1rem;
+        min-height: auto;
+    }
+}
+
+/* === Featured products responsive adjustments === */
+@media (max-width: 991.98px) {
+    .featured-products-section,
+    .latest-products-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .product-card,
+    .latest-card {
+        border-radius: 1.1rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .product-card .card-body,
+    .latest-card .card-content {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .featured-products-section,
+    .latest-products-section {
+        padding-top: 2.2rem;
+        padding-bottom: 2.2rem;
+    }
+
+    .product-card img,
+    .latest-card img {
+        min-height: 10rem;
+    }
+}
+
+/* === Categories section responsive adjustments === */
+@media (max-width: 991.98px) {
+    .categories-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .category-card {
+        padding: 1.7rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .category-card {
+        padding: 1.35rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .category-card {
+        padding: 1.15rem;
+    }
+}
+
+/* === Offer banner responsive adjustments === */
+@media (max-width: 991.98px) {
+    .offer-banner {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .offer-banner {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .offer-banner .card-body {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .offer-banner h2 {
+        font-size: 1.7rem;
+    }
+
+    .offer-banner p {
+        font-size: 0.98rem;
+    }
+}
+
+/* === Testimonials responsive adjustments === */
+@media (max-width: 991.98px) {
+    .testimonials-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .testimonial-card {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .testimonial-card p {
+        font-size: 0.95rem;
+    }
+}
+
+/* === Newsletter responsive adjustments === */
+@media (max-width: 991.98px) {
+    .newsletter-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .newsletter-section .row {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .newsletter-section {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .newsletter-section h2 {
+        font-size: 1.75rem;
+    }
+
+    .newsletter-section .form-control,
+    .newsletter-section .btn {
+        min-height: 3.3rem;
+    }
+}
+
+/* === Footer responsive adjustments === */
+@media (max-width: 991.98px) {
+    .footer-section .row {
+        gap: 1.25rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .footer-section {
+        padding-top: 2.2rem;
+        padding-bottom: 2.2rem;
+    }
+
+    .footer-section h5,
+    .footer-section h6 {
+        font-size: 1rem;
+    }
+}
+
+/* === Utility responsive helpers === */
+@media (max-width: 991.98px) {
+    .text-center-mobile {
+        text-align: center;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .text-center-mobile {
+        text-align: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .text-center-mobile {
+        text-align: center;
+    }
+}
+
+/* === Accessibility and touch optimization === */
+@media (max-width: 991.98px) {
+    button,
+    .btn,
+    .nav-link,
+    .input-group .btn {
+        min-height: 3rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .btn,
+    .input-group .btn,
+    .form-control {
+        min-height: 3.2rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .btn,
+    .form-control,
+    .input-group .btn {
+        min-height: 3.4rem;
+    }
+}
+
+/* === Additional responsive utilities for components === */
+@media (max-width: 1199.98px) {
+    .card-text-muted {
+        font-size: 0.96rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .card-text-muted {
+        font-size: 0.94rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .card-text-muted {
+        font-size: 0.92rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .card-text-muted {
+        font-size: 0.9rem;
+    }
+}
+
+/* === Responsive list spacing === */
+@media (max-width: 991.98px) {
+    .footer-list li {
+        margin-bottom: 0.85rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .footer-list li {
+        margin-bottom: 0.7rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .footer-list li {
+        margin-bottom: 0.6rem;
+    }
+}
+
+/* === Responsive form spacing === */
+@media (max-width: 991.98px) {
+    .form-outline {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .form-outline {
+        margin-bottom: 0.85rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .form-outline {
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* === Responsive card spacing === */
+@media (max-width: 991.98px) {
+    .card,
+    .testimonial-card,
+    .category-card,
+    .feature-card,
+    .offer-card {
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .card,
+    .testimonial-card,
+    .category-card,
+    .feature-card,
+    .offer-card {
+        margin-bottom: 0.85rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .card,
+    .testimonial-card,
+    .category-card,
+    .feature-card,
+    .offer-card {
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* === Product card responsive text scaling === */
+@media (max-width: 991.98px) {
+    .product-card .card-title,
+    .latest-card .card-content h4 {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .product-card .card-title,
+    .latest-card .card-content h4 {
+        font-size: 0.98rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .product-card .card-title,
+    .latest-card .card-content h4 {
+        font-size: 0.95rem;
+    }
+}
+
+/* === Progressive responsive layout maintenance === */
+@media (max-width: 991.98px) {
+    .shadow-soft,
+    .shadow-strong,
+    .shadow-margin {
+        box-shadow: 0 14px 42px rgba(15, 23, 42, 0.08);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .shadow-soft,
+    .shadow-strong,
+    .shadow-margin {
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .shadow-soft,
+    .shadow-strong,
+    .shadow-margin {
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+    }
+}
+
+/* === Navigation icon sizing === */
+@media (max-width: 991.98px) {
+    .navbar-brand i,
+    .icon-circle,
+    .feature-card i,
+    .hero-icon-row .icon-card i {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .navbar-brand i,
+    .icon-circle,
+    .feature-card i,
+    .hero-icon-row .icon-card i {
+        width: 2.25rem;
+        height: 2.25rem;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .navbar-brand i,
+    .icon-circle,
+    .feature-card i,
+    .hero-icon-row .icon-card i {
+        width: 2rem;
+        height: 2rem;
+        font-size: 1rem;
+    }
+}
+
+/* === Footer text and spacing === */
+@media (max-width: 991.98px) {
+    footer .text-muted,
+    footer a,
+    footer p {
+        font-size: 0.97rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    footer .text-muted,
+    footer a,
+    footer p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    footer .text-muted,
+    footer a,
+    footer p {
+        font-size: 0.92rem;
+    }
+}
+
+/* === Height and card optimization for mobile cards === */
+@media (max-width: 991.98px) {
+    .product-card,
+    .testimonial-card,
+    .category-card,
+    .feature-card,
+    .offer-card {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .product-card,
+    .testimonial-card,
+    .category-card,
+    .feature-card,
+    .offer-card {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .product-card,
+    .testimonial-card,
+    .category-card,
+    .feature-card,
+    .offer-card {
+        min-height: auto;
+    }
+}
+
+/* === Safe area support for mobile devices === */
+@media (max-width: 575.98px) {
+    body {
+        padding-bottom: env(safe-area-inset-bottom, 0.75rem);
+    }
+}
+
+/* === Grid and card fit support for very small screens === */
+@media (max-width: 575.98px) {
+    .row,
+    .col,
+    .col-12,
+    .col-sm-6,
+    .col-md-4,
+    .col-lg-3,
+    .col-lg-6,
+    .col-xl-8 {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+}
+
+/* === Final breakpoint polish === */
+@media (max-width: 575.98px) {
+    .hero-section,
+    .categories-section,
+    .featured-products-section,
+    .latest-products-section,
+    .testimonials-section,
+    .newsletter-section,
+    .footer-section {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    .hero-section .hero-title {
+        font-size: 1.9rem;
+    }
+
+    .hero-text,
+    .section-header p,
+    .footer-section p,
+    .testimonial-card p {
+        font-size: 0.95rem;
+    }
+}

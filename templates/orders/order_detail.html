@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.id }} - E-Commerce{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-4 mb-4">
+                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+                    <div>
+                        <p class="text-uppercase text-primary mb-2">Order details</p>
+                        <h2 class="fw-bold">Order #{{ order.id }}</h2>
+                    </div>
+                    <div class="text-md-end">
+                        <span class="badge bg-secondary">{{ order.get_status_display }}</span>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <h6 class="mb-2">Delivery details</h6>
+                        <p class="mb-1">{{ order.first_name }} {{ order.last_name }}</p>
+                        <p class="mb-1">{{ order.phone }}</p>
+                        <p class="mb-1">{{ order.email }}</p>
+                        <p class="mb-0">{{ order.address_line1 }}</p>
+                        {% if order.address_line2 %}<p class="mb-0">{{ order.address_line2 }}</p>{% endif %}
+                        <p class="mb-0">{{ order.city }}, {{ order.state }} {{ order.postal_code }}</p>
+                        <p class="mb-0">{{ order.country }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="mb-2">Order summary</h6>
+                        <p class="mb-1">Subtotal: ${{ order.total|floatformat:2 }}</p>
+                        <p class="mb-1">Coupon: {{ order.coupon.code if order.coupon else 'None' }}</p>
+                        <p class="mb-1">Discount: ${{ order.discount|floatformat:2 }}</p>
+                        <p class="mb-0">Total: <strong>${{ order.total|floatformat:2 }}</strong></p>
+                    </div>
+                </div>
+
+                <div>
+                    <h6 class="mb-3">Items</h6>
+                    <div class="list-group">
+                        {% for item in order.items.all %}
+                            <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                                <div>
+                                    <h6 class="mb-1">{{ item.product.name }}</h6>
+                                    <p class="text-muted mb-0">Qty: {{ item.quantity }} • ${{ item.price|floatformat:2 }} each</p>
+                                </div>
+                                <strong>${{ item.get_total_price|floatformat:2 }}</strong>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row gap-3">
+                {% if order.status in ['pending', 'processing'] %}
+                    <a href="{% url 'cancel_order' order.id %}" class="btn btn-outline-danger w-100">Cancel Order</a>
+                {% endif %}
+                <a href="{% url 'order_invoice' order.id %}" class="btn btn-outline-secondary w-100">Download Invoice</a>
+                <a href="{% url 'order_track' order.id %}" class="btn btn-outline-secondary w-100">Track Order</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

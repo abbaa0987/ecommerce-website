@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Invoice for Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="card border-0 shadow-sm p-5 text-center">
+        <h1 class="fw-bold mb-3">Invoice placeholder</h1>
+        <p class="text-muted mb-4">This is a placeholder for the invoice download page. The invoice will show order details, billing address, item list, and totals.</p>
+        <a href="{% url 'order_detail' order.id %}" class="btn btn-primary">Back to order details</a>
+    </div>
+</div>
+{% endblock %}

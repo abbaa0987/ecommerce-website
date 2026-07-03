@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Pay Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4">
+                <h4 class="mb-3">Complete payment for Order #{{ order.id }}</h4>
+                <p class="mb-2">Amount: <strong>${{ order.total|floatformat:2 }}</strong></p>
+                <button id="rzpay-btn" class="btn btn-primary">Pay with Razorpay</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]') ? document.querySelector('[name=csrfmiddlewaretoken]').value : '';
+    document.getElementById('rzpay-btn').addEventListener('click', async function () {
+        const resp = await fetch('{% url 'create_payment_order' order.id %}', {method: 'POST', headers: {'X-CSRFToken': csrftoken}});
+        const data = await resp.json();
+        if (data.error) {
+            alert(data.error);
+            return;
+        }
+        const options = {
+            key: data.key,
+            amount: data.amount,
+            currency: 'INR',
+            name: 'E-Commerce Store',
+            description: `Order #${{ order.id }}`,
+            order_id: data.razorpay_order_id,
+            handler: function (response) {
+                // send details to server for verification
+                fetch('{% url 'verify_payment' %}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': csrftoken,
+                    },
+                    body: JSON.stringify({
+                        razorpay_order_id: response.razorpay_order_id,
+                        razorpay_payment_id: response.razorpay_payment_id,
+                        razorpay_signature: response.razorpay_signature,
+                        order_id: {{ order.id }}
+                    })
+                }).then(r => r.json()).then(res => {
+                    if (res.success) {
+                        window.location = res.redirect_url;
+                    } else {
+                        window.location = res.redirect_url;
+                    }
+                });
+            },
+            prefill: {
+                name: '{{ request.user.get_full_name|default:request.user.username }}',
+                email: '{{ request.user.email }}'
+            }
+        };
+        const rzp = new Razorpay(options);
+        rzp.open();
+    });
+</script>
+{% endblock %}

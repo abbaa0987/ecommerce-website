@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - E-Commerce{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm p-4">
+                <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-4">
+                    <div>
+                        <p class="text-uppercase text-primary mb-2">Checkout</p>
+                        <h2 class="fw-bold">Complete your order</h2>
+                    </div>
+                </div>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label">Full Name</label>
+                            {{ form.full_name }}
+                            {{ form.full_name.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Phone</label>
+                            {{ form.phone }}
+                            {{ form.phone.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            {{ form.email }}
+                            {{ form.email.errors }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            {{ form.address }}
+                            {{ form.address.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">City</label>
+                            {{ form.city }}
+                            {{ form.city.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">State</label>
+                            {{ form.state }}
+                            {{ form.state.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Pincode</label>
+                            {{ form.pincode }}
+                            {{ form.pincode.errors }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Coupon</label>
+                            {{ form.coupon_code }}
+                            {{ form.coupon_code.errors }}
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <p class="mb-2 fw-semibold">Payment option</p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <div class="form-check">
+                                {{ form.payment_method }}
+                                <label class="form-check-label" for="id_payment_method_0">Cash on Delivery</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Place Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm p-4">
+                <h5 class="mb-4">Order summary</h5>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Sub total</span>
+                    <strong>${{ totals.subtotal|floatformat:2 }}</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Tax</span>
+                    <strong>${{ totals.tax|floatformat:2 }}</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Shipping</span>
+                    <strong>${{ totals.shipping|floatformat:2 }}</strong>
+                </div>
+                {% if coupon_discount and coupon_code %}
+                    <div class="d-flex justify-content-between mb-2 text-success">
+                        <span>Coupon ({{ coupon_code }})</span>
+                        <strong>-${{ coupon_discount|floatformat:2 }}</strong>
+                    </div>
+                {% endif %}
+                <hr>
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="fw-semibold">Total</span>
+                    <strong>${{ effective_total|floatformat:2 }}</strong>
+                </div>
+                <p class="text-muted small mb-4">Cash on Delivery available for all orders. We will confirm by email once your delivery is scheduled.</p>
+                <div class="mb-3">
+                    <h6 class="fw-semibold">Items</h6>
+                    <ul class="list-unstyled mb-0">
+                        {% for item in cart.items.all %}
+                            <li class="d-flex justify-content-between py-2 border-bottom">
+                                <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                                <strong>${{ item.get_total_price|floatformat:2 }}</strong>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

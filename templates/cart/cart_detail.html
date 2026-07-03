@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="display-6 mb-4">Shopping Cart</h1>
+    {% if cart.items.exists %}
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="table-responsive">
+                    <table class="table align-middle border-top">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart.items.all %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="{% if item.product.image %}{{ item.product.image.url }}{% else %}https://via.placeholder.com/100x100?text=No+Image{% endif %}" class="rounded" width="80" alt="{{ item.product.name }}">
+                                            <div>
+                                                <h6 class="mb-1">{{ item.product.name }}</h6>
+                                                <p class="text-muted mb-0">SKU: {{ item.product.sku }}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>${{ item.product.discount_price|default:item.product.price }}</td>
+                                    <td>
+                                        <form method="post" action="{% url 'cart_update' item.id %}" class="d-flex gap-2 align-items-center">
+                                            {% csrf_token %}
+                                            <input type="number" name="quantity" min="1" value="{{ item.quantity }}" class="form-control w-25">
+                                            <button type="submit" class="btn btn-secondary">Update</button>
+                                        </form>
+                                    </td>
+                                    <td>${{ item.get_total_price }}</td>
+                                    <td>
+                                        <a href="{% url 'cart_remove' item.id %}" class="btn btn-link text-danger">Remove</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card shadow-sm border-0 p-4">
+                    <h5 class="mb-3">Order summary</h5>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <strong>${{ totals.subtotal }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Tax</span>
+                        <strong>${{ totals.tax|floatformat:2 }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping</span>
+                        <strong>${{ totals.shipping|floatformat:2 }}</strong>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-4">
+                        <span>Total</span>
+                        <strong>${{ totals.total|floatformat:2 }}</strong>
+                    </div>
+                    <p class="text-muted small">Shipping is a placeholder value. Customize this later with real rates.</p>
+                    <a href="{% url 'checkout' %}" class="btn btn-primary w-100">Proceed to checkout</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">Your cart is empty. Browse categories to add products.</div>
+    {% endif %}
+</div>
+{% endblock %}

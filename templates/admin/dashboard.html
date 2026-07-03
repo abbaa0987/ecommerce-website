@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Admin Dashboard</h2>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Users</h6>
+                <div class="h3">{{ total_users }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Total Orders</h6>
+                <div class="h3">{{ total_orders }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Revenue</h6>
+                <div class="h3">${{ revenue|floatformat:2 }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Pending Orders</h6>
+                <div class="h3">{{ pending_orders }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="mb-3">Revenue (Last 30 days)</h6>
+                <canvas id="revenueChart" height="120"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="mb-3">Top Selling Products</h6>
+                <ul class="list-group list-group-flush">
+                    {% for p in top_products %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            {{ p.product__name }}
+                            <span class="badge bg-primary rounded-pill">{{ p.total_qty }}</span>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item">No data</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="mb-3">Recent Orders</h6>
+                <ul class="list-group list-group-flush">
+                    {% for order in recent_orders %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">Order #{{ order.id }}</div>
+                                <small class="text-muted">{{ order.user.get_full_name|default:order.user.username }} • {{ order.created_at|date:'M d, Y H:i' }}</small>
+                            </div>
+                            <div class="text-end">
+                                <div>${{ order.total|floatformat:2 }}</div>
+                                <small class="badge bg-secondary">{{ order.get_status_display }}</small>
+                            </div>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item">No recent orders</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="mb-3">Recent Users</h6>
+                <ul class="list-group list-group-flush">
+                    {% for user in recent_users %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">{{ user.get_full_name|default:user.username }}</div>
+                                <small class="text-muted">{{ user.email }}</small>
+                            </div>
+                            <div class="text-end">
+                                <small class="text-muted">Joined {{ user.date_joined|date:'M d, Y' }}</small>
+                            </div>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item">No recent users</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const labels = {{ chart_labels|safe }};
+        const data = {{ chart_data|safe }};
+
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Revenue',
+                    data: data,
+                    fill: true,
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: { display: true },
+                    y: { display: true }
+                }
+            }
+        });
+
+        // Top products chart (donut)
+        const topLabels = {{ top_products_labels|safe }};
+        const topValues = {{ top_products_values|safe }};
+        const topCtx = document.createElement('canvas');
+        topCtx.height = 120;
+        document.querySelector('.card .list-group').parentNode.appendChild(topCtx);
+        new Chart(topCtx, {
+            type: 'doughnut',
+            data: {
+                labels: topLabels,
+                datasets: [{
+                    data: topValues,
+                    backgroundColor: [
+                        '#0d6efd','#6610f2','#6f42c1','#d63384','#dc3545'
+                    ],
+                }]
+            },
+            options: { responsive: true }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0 mb-4">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'category_detail' product.category.slug %}">{{ product.category.name }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 product-detail-gallery">
+                <img id="mainProductImage" src="{% if product.image %}{{ product.image.url }}{% else %}https://via.placeholder.com/700x600?text=Product{% endif %}" class="card-img-top" alt="{{ product.name }}">
+                <div class="row g-2 p-3">
+                    <div class="col-4">
+                        <img src="{% if product.image %}{{ product.image.url }}{% else %}https://via.placeholder.com/200x180?text=Product{% endif %}" class="img-fluid thumbnail-image rounded" data-large="{% if product.image %}{{ product.image.url }}{% endif %}" alt="{{ product.name }}">
+                    </div>
+                    {% for image in images %}
+                        <div class="col-4">
+                            <img src="{{ image.image.url }}" class="img-fluid thumbnail-image rounded" data-large="{{ image.image.url }}" alt="{{ image.alt_text }}">
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="mb-4">
+                <h1 class="display-6">{{ product.name }}</h1>
+                <p class="text-muted mb-1">Brand: {{ product.brand }}</p>
+                <p class="text-muted small">SKU: {{ product.sku }}</p>
+            </div>
+            <div class="mb-4">
+                {% if product.discount_price %}
+                    <p class="h4 text-decoration-line-through text-muted mb-1">${{ product.price }}</p>
+                    <p class="h2 text-primary mb-2">${{ product.discount_price }}</p>
+                {% else %}
+                    <p class="h2 text-primary mb-2">${{ product.price }}</p>
+                {% endif %}
+                <p class="text-success mb-3">{% if product.stock > 0 %}In stock: {{ product.stock }}{% else %}<span class="text-danger">Out of stock</span>{% endif %}</p>
+            </div>
+            <div class="mb-4">
+                <p>{{ product.description }}</p>
+            </div>
+            <div class="mb-4">
+                {% if request.user.is_authenticated %}
+                    <div class="row g-2 align-items-center">
+                        <div class="col-auto">
+                            <form method="post" action="{% url 'cart_add' product.slug %}" class="d-flex gap-2 align-items-center">
+                                {% csrf_token %}
+                                <label for="quantity" class="form-label visually-hidden">Quantity</label>
+                                <input type="number" id="quantity" name="quantity" min="1" value="1" class="form-control" style="width: 100px;">
+                                <button type="submit" class="btn btn-primary btn-lg">Add to cart</button>
+                            </form>
+                        </div>
+                        <div class="col-auto">
+                            <form method="post" action="{% url 'wishlist_add' product.slug %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-secondary btn-lg">Add to wishlist</button>
+                            </form>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning mb-4">
+                        <a href="{% url 'login' %}" class="alert-link">Log in</a> to save this product to your wishlist.
+                    </div>
+                    <form method="post" action="{% url 'cart_add' product.slug %}" class="row g-2 align-items-center">
+                        {% csrf_token %}
+                        <div class="col-auto">
+                            <label for="quantity" class="form-label visually-hidden">Quantity</label>
+                            <input type="number" id="quantity" name="quantity" min="1" value="1" class="form-control" style="width: 100px;">
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-primary btn-lg">Add to cart</button>
+                        </div>
+                    </form>
+                {% endif %}
+            </div>
+            <div class="card border-0 shadow-sm p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="mb-1">Product Reviews</h5>
+                        <p class="text-muted mb-1">{{ review_count }} approved review{{ review_count|pluralize }}</p>
+                        {% if average_rating %}
+                            <h3 class="h5 mb-0">{{ average_rating|floatformat:1 }} / 5</h3>
+                        {% else %}
+                            <p class="text-muted mb-0">No ratings yet</p>
+                        {% endif %}
+                    </div>
+                    <div class="text-warning">
+                        {% for i in '12345'|make_list %}
+                            <i class="bi bi-star-fill{% if forloop.counter > average_rating|floatformat:0 %} text-muted{% endif %}"></i>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% if approved_reviews %}
+                    <div class="list-group list-group-flush mb-4">
+                        {% for review in approved_reviews %}
+                            <div class="list-group-item px-0 py-3 border-0">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <h6 class="mb-1">{{ review.user.get_full_name|default:review.user.username }}</h6>
+                                        <small class="text-muted">{{ review.created_at|date:'M d, Y' }}</small>
+                                    </div>
+                                    <div class="text-warning">
+                                        {% for i in '12345'|make_list %}
+                                            <i class="bi bi-star-fill{% if forloop.counter > review.rating %} text-muted{% endif %}"></i>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <p class="mb-0">{{ review.comment }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="alert alert-info">No approved reviews yet. Be the first to share your experience.</div>
+                {% endif %}
+                <div class="mt-4">
+                    {% if request.user.is_authenticated %}
+                        {% if can_review %}
+                            <h6 class="mb-3">Leave a review</h6>
+                            <form method="post" novalidate>
+                                {% csrf_token %}
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label for="id_rating" class="form-label">Rating</label>
+                                        {{ review_form.rating }}
+                                        {% for error in review_form.rating.errors %}
+                                            <div class="invalid-feedback d-block">{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="id_comment" class="form-label">Comment</label>
+                                        {{ review_form.comment }}
+                                        {% for error in review_form.comment.errors %}
+                                            <div class="invalid-feedback d-block">{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary">Submit review</button>
+                                    </div>
+                                </div>
+                            </form>
+                        {% elif existing_review %}
+                            <div class="alert alert-info mb-0">You have already submitted a review for this product. Thank you!</div>
+                        {% else %}
+                            <div class="alert alert-info mb-0">Only customers who purchased this product can leave a review.</div>
+                        {% endif %}
+                    {% else %}
+                        <div class="alert alert-warning mb-0">Please <a href="{% url 'login' %}">sign in</a> to write a review.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="related-products-section mt-5">
+        <h3 class="mb-4">Related products</h3>
+        <div class="row g-4">
+            {% for item in related_products %}
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 shadow-sm border-0 product-card">
+                        <img src="{% if item.image %}{{ item.image.url }}{% else %}https://via.placeholder.com/400x300?text=Product{% endif %}" class="card-img-top" alt="{{ item.name }}">
+                        <div class="card-body">
+                            <h6 class="card-title">{{ item.name }}</h6>
+                            <p class="text-primary fw-bold mb-2">${{ item.discount_price|default:item.price }}</p>
+                            <a href="{% url 'product_detail' item.slug %}" class="stretched-link text-decoration-none"></a>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-secondary">No related products available.</div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const thumbnails = document.querySelectorAll('.thumbnail-image');
+        const mainImage = document.getElementById('mainProductImage');
+
+        thumbnails.forEach(thumbnail => {
+            thumbnail.addEventListener('click', function () {
+                const large = this.dataset.large;
+                if (large) {
+                    mainImage.src = large;
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

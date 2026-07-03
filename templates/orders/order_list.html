@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}My Orders - E-Commerce{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-4 gap-3">
+        <div>
+            <p class="text-uppercase text-primary mb-2">Orders</p>
+            <h2 class="fw-bold">Your recent orders</h2>
+        </div>
+    </div>
+    {% if orders %}
+        <div class="row g-4">
+            {% for order in orders %}
+                <div class="col-12">
+                    <div class="card border-0 shadow-sm p-4">
+                        <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+                            <div>
+                                <h5 class="mb-1">Order #{{ order.id }}</h5>
+                                <p class="mb-1 text-muted">Placed on {{ order.created_at|date:'M d, Y' }}</p>
+                                <span class="badge bg-secondary">{{ order.get_status_display }}</span>
+                            </div>
+                            <div class="text-end">
+                                <p class="mb-1">Total <strong>${{ order.total|floatformat:2 }}</strong></p>
+                                <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-primary btn-sm">View details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">You have no orders yet. Complete a purchase to view your orders.</div>
+    {% endif %}
+</div>
+{% endblock %}

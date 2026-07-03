@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% block title %}Profile Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row gy-4">
+        <aside class="col-lg-4">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width:60px;height:60px;font-size:1.5rem;">
+                            {{ request.user.first_name|first|default:request.user.username|first|upper }}
+                        </div>
+                        <div>
+                            <h4 class="mb-1">{{ request.user.get_full_name|default:request.user.username }}</h4>
+                            <p class="text-muted mb-0">{{ request.user.email }}</p>
+                        </div>
+                    </div>
+
+                    <nav class="nav flex-column">
+                        <a class="nav-link px-0 py-2 active bg-light rounded" href="#dashboard">Dashboard</a>
+                        <a class="nav-link px-0 py-2" href="#orders">My Orders</a>
+                        <a class="nav-link px-0 py-2" href="#wishlist">Wishlist</a>
+                        <a class="nav-link px-0 py-2" href="#saved-address">Saved Address</a>
+                        <a class="nav-link px-0 py-2" href="#account-details">Account Details</a>
+                        <a class="nav-link px-0 py-2" href="{% url 'password_change' %}">Change Password</a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h6 class="text-uppercase text-muted mb-3">Quick summary</h6>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Orders</span>
+                        <strong>{{ order_count }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Wishlist</span>
+                        <strong>{{ wishlist_count }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Saved address</span>
+                        <strong>{% if profile.address_line1 %}Yes{% else %}No{% endif %}</strong>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="col-lg-8">
+            <div class="card shadow-sm border-0 mb-4" id="dashboard">
+                <div class="card-body">
+                    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-3">
+                        <div>
+                            <p class="text-uppercase text-primary mb-2">Welcome back</p>
+                            <h2 class="fw-bold">Your profile dashboard</h2>
+                        </div>
+                        <a href="#account-details" class="btn btn-outline-primary">Manage account</a>
+                    </div>
+                    <p class="text-muted">View orders, wishlist items, saved shipping address, and account details in one responsive dashboard.</p>
+                </div>
+            </div>
+
+            <section class="card shadow-sm border-0 mb-4" id="orders">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h3 class="h5 mb-1">My Orders</h3>
+                            <p class="text-muted mb-0">Your recent purchases and order status.</p>
+                        </div>
+                        <a href="{% url 'order_list' %}" class="btn btn-sm btn-outline-primary">View all orders</a>
+                    </div>
+                    {% if recent_orders %}
+                        <div class="list-group list-group-flush">
+                            {% for order in recent_orders %}
+                                <a href="{% url 'order_detail' order.id %}" class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="fw-bold">Order #{{ order.id }}</div>
+                                        <small class="text-muted">Placed on {{ order.created_at|date:'M d, Y' }}</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-secondary">{{ order.get_status_display }}</span>
+                                        <div class="fw-semibold mt-1">${{ order.total|floatformat:2 }}</div>
+                                    </div>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info mb-0">No recent orders yet. Complete a purchase to see orders here.</div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <section class="card shadow-sm border-0 mb-4" id="wishlist">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h3 class="h5 mb-1">Wishlist</h3>
+                            <p class="text-muted mb-0">Products saved for later review.</p>
+                        </div>
+                        <a href="{% url 'wishlist_detail' %}" class="btn btn-sm btn-outline-primary">Open wishlist</a>
+                    </div>
+                    {% if recent_wishlist %}
+                        <div class="row row-cols-1 row-cols-md-2 g-3">
+                            {% for item in recent_wishlist %}
+                                <div class="col">
+                                    <div class="card border-0 shadow-sm h-100">
+                                        <div class="row g-0 align-items-center">
+                                            <div class="col-4">
+                                                <img src="{% if item.product.image %}{{ item.product.image.url }}{% else %}https://via.placeholder.com/300x200?text=Product{% endif %}" class="img-fluid rounded-start" alt="{{ item.product.name }}">
+                                            </div>
+                                            <div class="col-8">
+                                                <div class="card-body py-3">
+                                                    <h6 class="mb-1">{{ item.product.name }}</h6>
+                                                    <p class="text-muted small mb-2">${{ item.product.discount_price|default:item.product.price }}</p>
+                                                    <a href="{% url 'product_detail' item.product.slug %}" class="stretched-link text-decoration-none">View product</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info mb-0">No wishlist items yet. Add products while browsing to save them here.</div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <section class="card shadow-sm border-0 mb-4" id="saved-address">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h3 class="h5 mb-1">Saved Address</h3>
+                            <p class="text-muted mb-0">Your default shipping information.</p>
+                        </div>
+                        <a href="{% url 'edit_address' %}" class="btn btn-sm btn-outline-primary">Edit address</a>
+                    </div>
+                    {% if profile.address_line1 %}
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <p class="text-muted mb-1">Address</p>
+                                <p class="mb-0">{{ profile.address_line1 }}{% if profile.address_line2 %}, {{ profile.address_line2 }}{% endif %}</p>
+                            </div>
+                            <div class="col-sm-6">
+                                <p class="text-muted mb-1">City</p>
+                                <p class="mb-0">{{ profile.city }}</p>
+                            </div>
+                            <div class="col-sm-6">
+                                <p class="text-muted mb-1">State</p>
+                                <p class="mb-0">{{ profile.state }}</p>
+                            </div>
+                            <div class="col-sm-6">
+                                <p class="text-muted mb-1">Postal code</p>
+                                <p class="mb-0">{{ profile.postal_code }}</p>
+                            </div>
+                            <div class="col-sm-6">
+                                <p class="text-muted mb-1">Country</p>
+                                <p class="mb-0">{{ profile.country }}</p>
+                            </div>
+                            <div class="col-sm-6">
+                                <p class="text-muted mb-1">Phone</p>
+                                <p class="mb-0">{{ profile.phone_number }}</p>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info mb-0">No saved address yet. Add one to speed up checkout.</div>
+                    {% endif %}
+                </div>
+            </section>
+
+            <section class="card shadow-sm border-0 mb-4" id="account-details">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h3 class="h5 mb-1">Account Details</h3>
+                            <p class="text-muted mb-0">Update your profile and contact information.</p>
+                        </div>
+                        <a href="#account-details" class="btn btn-sm btn-outline-primary">Edit details</a>
+                    </div>
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                {{ user_form.username.label_tag }}
+                                {{ user_form.username }}
+                                {% for error in user_form.username.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ user_form.email.label_tag }}
+                                {{ user_form.email }}
+                                {% for error in user_form.email.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ user_form.first_name.label_tag }}
+                                {{ user_form.first_name }}
+                                {% for error in user_form.first_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ user_form.last_name.label_tag }}
+                                {{ user_form.last_name }}
+                                {% for error in user_form.last_name.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ profile_form.phone_number.label_tag }}
+                                {{ profile_form.phone_number }}
+                                {% for error in profile_form.phone_number.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">Save changes</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+{% endblock %}
